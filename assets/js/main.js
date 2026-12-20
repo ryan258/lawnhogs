@@ -89,6 +89,7 @@ function initBeforeAfterSlider() {
     const percentage = (offsetX / rect.width) * 100;
     beforeWrapper.style.width = `${percentage}%`;
     handle.style.left = `${percentage}%`;
+    handle.setAttribute('aria-valuenow', `${Math.round(percentage)}`);
     if (beforeImg) {
       beforeImg.style.width = `${rect.width}px`;
     }
@@ -96,7 +97,7 @@ function initBeforeAfterSlider() {
 
   const startDrag = (e) => {
     isDragging = true;
-    updateSlider(e.clientX || (e.touches && e.touches[0].clientX));
+    updateSlider(e.clientX ?? (e.touches && e.touches[0].clientX));
   };
 
   const stopDrag = () => {
@@ -105,7 +106,7 @@ function initBeforeAfterSlider() {
 
   const onDrag = (e) => {
     if (!isDragging) return;
-    const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+    const clientX = e.clientX ?? (e.touches && e.touches[0].clientX);
     updateSlider(clientX);
   };
 
